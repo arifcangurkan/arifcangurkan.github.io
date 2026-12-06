@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Son Fiyat — App Store'dan İndir</title>
+  <meta name="description" content="Yapay zekâ satıcıyla pazarlık et, gerçek ilan SS'iyle aramadan önce prova yap. Bağcılar'dan Bebek'e oto galeri imparatorluğunu kur!" />
+  <meta property="og:title" content="Son Fiyat — Oto Galeri ve Pazarlık Simülasyonu" />
+  <meta property="og:description" content="Boya ölçeri tut, gizli kusuru yakala, fiyatı kır. iOS için App Store'da ücretsiz!" />
+  <meta property="og:type" content="website" />
+  <style>
+    :root {
+      --lacivert: #1F2D3D;
+      --koyu: #0E1824;
+      --sari: #FFD400;
+      --zemin: #EEF0F3;
+      --kart: #FFFFFF;
+      --metin: #1B2430;
+      --soluk: #5F6B78;
+      --cizgi: #DDE1E6;
+      --yesil: #1E7A44;
+      --yesilZemin: #E3F4EA;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--zemin);
+      color: var(--metin);
+      line-height: 1.55;
+    }
+    .hero {
+      background: linear-gradient(180deg, var(--lacivert) 0%, var(--koyu) 100%);
+      color: #fff;
+      padding: 36px 20px 34px;
+      border-bottom: 4px solid var(--sari);
+      text-align: center;
+    }
+    .wrap { max-width: 560px; margin: 0 auto; }
+    .etiket {
+      display: inline-block;
+      background: rgba(255, 212, 0, 0.14);
+      border: 1px solid rgba(255, 212, 0, 0.45);
+      color: var(--sari);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+    h1 {
+      margin: 14px 0 8px;
+      font-size: 36px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+    }
+    .hero p {
+      margin: 0 auto;
+      max-width: 440px;
+      color: #C7D1DC;
+      font-size: 16px;
+    }
+    main { padding: 22px 18px 48px; }
+    .kart {
+      background: var(--kart);
+      border: 1px solid var(--cizgi);
+      border-radius: 18px;
+      padding: 22px;
+      margin-bottom: 14px;
+      box-shadow: 0 6px 20px rgba(15, 23, 36, 0.05);
+    }
+    .durum-rozet {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: var(--yesilZemin);
+      color: var(--yesil);
+      margin-bottom: 10px;
+    }
+    .durum-rozet.sari {
+      background: #FFF6CC;
+      color: #7A5A00;
+    }
+    h2 { margin: 0 0 8px; font-size: 20px; font-weight: 800; letter-spacing: -0.01em; }
+    p { margin: 0 0 12px; color: var(--soluk); font-size: 15px; }
+    p:last-child { margin-bottom: 0; }
+    .ana-buton {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      background: var(--sari);
+      color: var(--lacivert);
+      font-weight: 800;
+      font-size: 16px;
+      text-decoration: none;
+      padding: 15px 20px;
+      border-radius: 13px;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.1s ease, opacity 0.15s ease;
+    }
+    .ana-buton:active { transform: scale(0.98); opacity: 0.9; }
+    .koyu-buton {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      background: var(--lacivert);
+      color: #fff;
+      font-weight: 700;
+      font-size: 15px;
+      text-decoration: none;
+      padding: 13px 18px;
+      border-radius: 12px;
+      border: none;
+      cursor: pointer;
+    }
+    .ikincil-satir {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .sosyal-buton {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 11px 12px;
+      border-radius: 11px;
+      border: 1px solid var(--cizgi);
+      background: #F8F9FB;
+      color: var(--metin);
+      font-weight: 700;
+      font-size: 14px;
+      text-decoration: none;
+    }
+    .form-satir {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 10px;
+    }
+    input[type="email"] {
+      width: 100%;
+      padding: 13px 14px;
+      border-radius: 11px;
+      border: 1.5px solid var(--cizgi);
+      font-size: 15px;
+      font-family: inherit;
+      outline: none;
+    }
+    input[type="email"]:focus { border-color: var(--lacivert); }
+    .ozellikler {
+      display: grid;
+      gap: 10px;
+      margin-top: 8px;
+    }
+    .ozellik {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      padding: 12px;
+      background: #F7F8FA;
+      border-radius: 12px;
+    }
+    .no {
+      flex-shrink: 0;
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--lacivert);
+      color: var(--sari);
+      font-weight: 800;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .ozellik strong { display: block; font-size: 15px; color: var(--metin); }
+    .ozellik span { font-size: 13px; color: var(--soluk); }
+    .kucuk-not { font-size: 12px; color: var(--soluk); text-align: center; margin-top: 10px; }
+    .gizli { display: none; }
+    .basari {
+      background: var(--yesilZemin);
+      color: var(--yesil);
+      padding: 12px 14px;
+      border-radius: 11px;
+      font-size: 14px;
+      font-weight: 700;
+      margin-top: 10px;
+    }
+    footer {
+      text-align: center;
+      padding: 10px 20px 32px;
+      font-size: 13px;
+      color: var(--soluk);
+    }
+    footer a { color: var(--soluk); }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <span class="etiket">İSTANBUL OTO GALERİ SİMÜLASYONU</span>
+      <h1>Son Fiyat</h1>
+      <p>Kendi cümlelerinle pazarlık et, gerçek ilan ekran görüntüsüyle aramadan önce prova yap, Bağcılar'dan Bebek'e yüksel.</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- iOS KARTI -->
+    <section id="ios-kart" class="kart">
+      <div class="durum-rozet">iPhone &amp; iOS · Ücretsiz</div>
+      <h2>App Store'da Hemen Başla</h2>
+      <p id="ios-aciklama">İlk galerini Bağcılar'da aç, Kadir Usta ile ilk aracını al ve yapay zekâ satıcılarla pazarlık masasına otur.</p>
+      <a id="appstore-link" class="ana-buton" href="https://apps.apple.com/tr/app/id6798773377" rel="noopener">
+        App Store'dan Ücretsiz İndir →
+      </a>
+      <p id="yonlendirme-not" class="kucuk-not gizli">App Store'a yönlendiriliyorsun…</p>
+    </section>
+
+    <!-- ANDROID / MASAÜSTÜ KARTI -->
+    <section id="android-kart" class="kart gizli">
+      <div class="durum-rozet sari">Android Çok Yakında</div>
+      <h2>Şu An Sadece iOS'ta Yayında</h2>
+      <p>Android sürümü hazırlanıyor! Çıktığı gün ilk haberi ve açılış hediyesi jeton kodunu almak için e-postanı bırak.</p>
+
+      <form id="bekleme-form" class="form-satir">
+        <input id="email-girdi" type="email" name="email" placeholder="ornek@gmail.com" required />
+        <button type="submit" class="koyu-buton">Android Çıkınca Haber Ver</button>
+      </form>
+      <div id="form-basari" class="basari gizli">
+        Kaydın alındı! Android yayına girdiği gün sana haber vereceğiz.
+      </div>
+
+      <div class="ikincil-satir">
+        <a id="ig-link" class="sosyal-buton" href="https://instagram.com/sonfiyat.app" target="_blank" rel="noopener">Instagram'dan Takip Et</a>
+        <a id="tt-link" class="sosyal-buton" href="https://tiktok.com/@sonfiyat.app" target="_blank" rel="noopener">TikTok'tan Takip Et</a>
+      </div>
+      <p class="kucuk-not">iPhone'un varsa yukarıdaki veya aşağıdaki App Store tuşundan hemen indirebilirsin.</p>
+      <a id="appstore-ikincil" class="ana-buton" style="margin-top: 10px;" href="https://apps.apple.com/tr/app/id6798773377" rel="noopener">
+        iPhone (App Store) Linki →
+      </a>
+    </section>
+
+    <!-- ÖNE ÇIKAN ÖZELLİKLER -->
+    <section class="kart">
+      <h2>Oyunda Seni Ne Bekliyor?</h2>
+      <div class="ozellikler">
+        <div class="ozellik">
+          <div class="no">1</div>
+          <div>
+            <strong>Yapay Zekâ ile Gerçekçi Pazarlık</strong>
+            <span>Hazır kalıp yok; satıcının huyuna ve sabrına göre kendi cümlelerinle fiyat kır.</span>
+          </div>
+        </div>
+        <div class="ozellik">
+          <div class="no">2</div>
+          <div>
+            <strong>Gerçek İlan Provası (İlk Prova Ücretsiz)</strong>
+            <span>Dışarıdan beğendiğin bir ilanın ekran görüntüsünü yükle, gerçek satıcıyı aramadan önce masada prova yap.</span>
+          </div>
+        </div>
+        <div class="ozellik">
+          <div class="no">3</div>
+          <div>
+            <strong>Boya Ölçer, Sanayi &amp; 39 İstanbul Semti</strong>
+            <span>Gizli kusurları yakala, ustaya tamir ettir, Bağcılar'dan Bebek'e yeni şubeler aç.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    © 2026 Arifcan Gürkan · <a href="../">Destek</a> · <a href="../gizlilik.html">Gizlilik</a>
+  </footer>
+
+  <script>
+    (function () {
+      var APP_STORE_URL = "https://apps.apple.com/tr/app/id6798773377";
+      var params = new URLSearchParams(window.location.search);
+      var campaign = params.get("c") || params.get("utm_source") || "";
+      var finalUrl = campaign
+        ? APP_STORE_URL + "?ct=" + encodeURIComponent(campaign)
+        : APP_STORE_URL;
+
+      document.getElementById("appstore-link").href = finalUrl;
+      document.getElementById("appstore-ikincil").href = finalUrl;
+
+      var ua = navigator.userAgent || "";
+      var isIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+      var isAndroid = /Android/i.test(ua);
+
+      var iosKart = document.getElementById("ios-kart");
+      var androidKart = document.getElementById("android-kart");
+      var notEl = document.getElementById("yonlendirme-not");
+
+      if (isIOS) {
+        iosKart.classList.remove("gizli");
+        androidKart.classList.add("gizli");
+        if (params.get("auto") === "1") {
+          notEl.classList.remove("gizli");
+          setTimeout(function () {
+            window.location.href = finalUrl;
+          }, 900);
+        }
+      } else if (isAndroid) {
+        iosKart.classList.add("gizli");
+        androidKart.classList.remove("gizli");
+      } else {
+        // Masaüstü ziyaretçi: hem iOS linkini hem Android bildirim formunu göster
+        iosKart.classList.remove("gizli");
+        androidKart.classList.remove("gizli");
+      }
+
+      // FormSubmit (backend gerektirmeden e-postaya iletir)
+      var form = document.getElementById("bekleme-form");
+      var basari = document.getElementById("form-basari");
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        var email = document.getElementById("email-girdi").value.trim();
+        if (!email) return;
+
+        fetch("https://formsubmit.co/ajax/sonfiyat.app@gmail.com", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "Accept": "application/json" },
+          body: JSON.stringify({
+            email: email,
+            konu: "Son Fiyat — Android Bekleme Listesi",
+            kaynak: campaign || "direkt"
+          })
+        })
+          .then(function (r) {
+            if (!r.ok) throw new Error("fail");
+            form.classList.add("gizli");
+            basari.classList.remove("gizli");
+          })
+          .catch(function () {
+            // İlk FormSubmit aktivasyonu yapılmadıysa mailto yedeğine düş
+            window.location.href =
+              "mailto:sonfiyat.app@gmail.com?subject=" +
+              encodeURIComponent("Son Fiyat Android Erken Erişim") +
+              "&body=" +
+              encodeURIComponent("Merhaba, Android çıktığında haber almak istiyorum. E-postam: " + email);
+          });
+      });
+    })();
+  </script>
+</body>
+</html>
